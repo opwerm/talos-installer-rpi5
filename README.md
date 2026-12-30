@@ -2,7 +2,12 @@
 
 The Talos installer image for the Raspberry Pi 5 that runs this estate's
 control plane. Built by GitHub Actions, published to
-`ghcr.io/excavador/installer-rpi5`, public and anonymously pullable.
+`ghcr.io/opwerm/installer-rpi5`, public and anonymously pullable.
+
+The repository moved from `excavador` to `opwerm` on 30 December 2026. Images
+up to `v1.14.8-2` stay at `ghcr.io/excavador/installer-rpi5`: GHCR packages do
+not move with a repository. Do not delete that package while any node or pin
+refers to it.
 
 ## Why it exists
 
@@ -19,7 +24,7 @@ failed to install bootloader: failed to create efivarfs reader/writer: invalid a
 
 So the image is the factory recipe with our u-boot laid over the top. The
 u-boot itself is built and published separately by
-[`excavador/u-boot-rpi5`](https://github.com/excavador/u-boot-rpi5); this
+[`opwerm/u-boot-rpi5`](https://github.com/opwerm/u-boot-rpi5); this
 repo consumes its release and verifies the checksum.
 
 **Exit condition:** when #96 is fixed upstream, this repo and the u-boot
@@ -47,5 +52,5 @@ in one place without the other fails that repo's `just check`.
 ## Building
 
 Tag-driven. Tag `v1.14.0-1`, and CI publishes
-`ghcr.io/excavador/installer-rpi5:v1.14.0-1`. The tag's version prefix must
+`ghcr.io/opwerm/installer-rpi5:v1.14.0-1`. The tag's version prefix must
 match `talos:` in `versions.yaml`; the workflow refuses otherwise.

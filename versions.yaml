@@ -21,11 +21,11 @@ overlay: ghcr.io/siderolabs/sbc-raspberrypi:v0.2.2
 nvme_cli: ghcr.io/siderolabs/nvme-cli:v2.14
 util_linux_tools: ghcr.io/siderolabs/util-linux-tools:2.42.2
 
-# Our u-boot, from excavador/u-boot-rpi5. This is the whole reason the
+# Our u-boot, from opwerm/u-boot-rpi5. This is the whole reason the
 # image exists: the stock rpi_5 overlay ships rpi_generic's u-boot binary
 # (sbc-raspberrypi#96), which does not boot D0 silicon and does not
 # advertise SetVariableRT, so `talosctl upgrade` fails at the bootloader.
-uboot_repo: excavador/u-boot-rpi5
+uboot_repo: opwerm/u-boot-rpi5
 uboot_tag: v2025.04-rpi5-3-hive.2
 
 # Where the replacement goes. The overlay really does ship the Pi 5 board's
