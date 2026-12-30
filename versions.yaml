@@ -26,7 +26,11 @@ util_linux_tools: ghcr.io/siderolabs/util-linux-tools:2.42.2
 # (sbc-raspberrypi#96), which does not boot D0 silicon and does not
 # advertise SetVariableRT, so `talosctl upgrade` fails at the bootloader.
 uboot_repo: opwerm/u-boot-rpi5
-uboot_tag: v2025.04-rpi5-3-hive.2
+# talos-rpi5/u-boot v2026.10-rpi5-1 plus our CONFIG_EFI_RT_VOLATILE_STORE.
+uboot_tag: v2026.10-rpi5-1-hive.1
+# Pull requests only: while the release above does not exist, take u-boot
+# from this u-boot-rpi5 CI run. A tag build never does this.
+uboot_ci_run: "52790917827"
 
 # Where the replacement goes. The overlay really does ship the Pi 5 board's
 # u-boot under rpi_generic -- that mislabelling IS issue #96 -- so this path

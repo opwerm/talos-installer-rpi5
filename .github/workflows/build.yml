@@ -52,8 +52,20 @@ jobs:
           TAG: ${{ steps.v.outputs.uboot_tag }}
         run: |
           mkdir -p uboot
-          gh release download "$TAG" --repo "$REPO" --dir uboot \
-             -p 'u-boot.bin' -p 'u-boot.config' -p 'SHA256SUMS'
+          ci_run="$(yq -r '.uboot_ci_run // ""' versions.yaml)"
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release download "$TAG" --repo "$REPO" --dir uboot \
+               -p 'u-boot.bin' -p 'u-boot.config' -p 'SHA256SUMS'
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ] && [ -n "$ci_run" ]; then
+            echo "::warning::no release $TAG yet; using u-boot from CI run $ci_run"
+            gh run download "$ci_run" --repo "$REPO" --dir dl
+            for f in u-boot.bin u-boot.config SHA256SUMS; do
+              find dl -name "$f" -exec cp {} uboot/ \;
+            done
+          else
+            echo "u-boot release $TAG does not exist in $REPO" >&2
+            exit 1
+          fi
           ( cd uboot && sha256sum -c SHA256SUMS )
 
           # The option this whole image exists for. CI in the u-boot repo
